@@ -103,7 +103,12 @@ html .kit-view[data-pad-style="ps"] .kit-g-face.kit-g-y { color: var(--kit-glyph
 .kit-g-dpad path:first-child { fill: var(--kit-glyph-pad-bg, #141824); stroke-width: 1.4; stroke-opacity: 0.55; }
 .kit-btn { position: relative; }
 .kit-btn > .kit-glyph-on { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
-html[data-prompts="keys"] .kit-btn:has(> .kit-glyph-on[data-keys="yes"]), html[data-prompts="pad"] .kit-btn:has(> .kit-glyph-on[data-pad="yes"]) { padding-right: 46px; padding-left: 46px; }
+/* A shown chip needs room at the right (strong: it would cover the label). The matching room at the left only
+   keeps a centred kit label centred, so it weighs one class (.kit-btn:where(...)): it beats the kit's own
+   .kit-btn padding (it comes later), and any padding a game's theme.css gives its buttons (an icon tile at the
+   left) beats it, so dressing a kit button never pushes its icon right. */
+html[data-prompts="keys"] .kit-btn:has(> .kit-glyph-on[data-keys="yes"]), html[data-prompts="pad"] .kit-btn:has(> .kit-glyph-on[data-pad="yes"]) { padding-right: 46px; }
+.kit-btn:where(html[data-prompts="keys"] .kit-btn:has(> .kit-glyph-on[data-keys="yes"]), html[data-prompts="pad"] .kit-btn:has(> .kit-glyph-on[data-pad="yes"])) { padding-left: 46px; }
 /* The back guard (kit/ui/back-guard.ts) in play: a drag plays, never scrolls or swipes the page away. */
 html.kit-back-guard, html.kit-back-guard body { overscroll-behavior: none; }
 html.kit-back-guard #app, html.kit-back-guard .kit-screen[data-screen="play"] { touch-action: none; }

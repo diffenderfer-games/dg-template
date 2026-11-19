@@ -138,8 +138,10 @@ and `html[data-pad-style]` show one. Theme them:
 | `--kit-glyph-cross`, `-circle`, `-square`, `-triangle` | blue, red, pink, teal    | PlayStation's                  |
 | `--kit-glyph-font`                                     | `--kit-font`             | the letters                    |
 
-A kit button (`.kit-btn`) carries its chip at its right edge (`.kit-glyph-on`) and pads both sides while it shows;
-place a chip elsewhere in your own buttons with CSS (`.my-btn > .kit-glyph`).
+A kit button (`.kit-btn`) carries its chip at its right edge (`.kit-glyph-on`) and pads its right side while it
+shows. It pads the left side by the same amount only to keep a centred kit label centred, with the weight of one
+class, so a dressed button's own padding wins (an icon tile at the left stays where the game put it; a game
+never needs to undo it). Place a chip elsewhere in your own buttons with CSS (`.my-btn > .kit-glyph`).
 
 ## Toasts
 

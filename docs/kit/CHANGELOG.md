@@ -4,6 +4,14 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.51 (2026-11-19)
+
+- **ui 1.21:** a dressed button's icon no longer slides right when a key or pad chip shows. The room the chip
+  makes at the left (there only to keep a centred kit label centred) now weighs one class, so a game's own button
+  padding wins; the room at the right stays strong. No game changes: a game that worked round it with its own
+  padding can keep it. **core 1.46:** `KIT_VERSION` 1.51. **scripts 1.58:** the module versions. **docs 1.57:**
+  this entry, ui.md § Button prompts.
+
 ## 1.50 (2026-11-14)
 
 - **input 1.8:** a stepper can have rows (`axisControl(el, step, { rows: { can, step } })`): a grid of cards on a wide

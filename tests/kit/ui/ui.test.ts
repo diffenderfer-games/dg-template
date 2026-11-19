@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from '../../../src/kit/core/index.ts';
+import { KIT_CSS } from '../../../src/kit/ui/css.ts';
 import { createSettings } from '../../../src/kit/save/settings.ts';
 import { kitSettingsDefaults, settingsSheet } from '../../../src/kit/settings-ui/index.ts';
 import { fakeClock, fakeStorage } from '../../../src/kit/testing/index.ts';
@@ -36,6 +37,15 @@ describe("the kit's CSS", () => {
     expect(document.head.firstElementChild?.id).toBe('kit-css');
     expect(theme.previousElementSibling).not.toBeNull();
     theme.remove();
+  });
+
+  it("a shown chip's left room weighs one class, so a game's own button padding (an icon at the left) wins", () => {
+    // The right room is strong (the chip would cover the label); the left one only centres a kit label.
+    const rules = KIT_CSS.split('\n').filter((l) => l.includes('.kit-glyph-on[data-keys="yes"]') && l.includes('{'));
+    const left = rules.filter((l) => l.includes('padding-left: 46px'));
+    expect(left).toHaveLength(1);
+    expect(left[0]?.startsWith('.kit-btn:where(')).toBe(true);
+    expect(rules.filter((l) => l.includes('padding-right: 46px') && !l.includes('padding-left'))).toHaveLength(1);
   });
 });
 
