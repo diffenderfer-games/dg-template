@@ -19,6 +19,17 @@ export type LiveStart = {
   options: JsonObject;
 };
 
+/** The room's lobby as `describe` sees it. */
+export type LiveLobby = {
+  readonly isHost: boolean;
+  /** Everyone seated now, in seat order, each with the choices their `seat()` last shared (a team, a car). */
+  readonly seats: readonly LiveSeat[];
+  /** My place in `seats` (-1: not seated). */
+  readonly me: number;
+  /** Share my new `seat()` (and the host's `options()`) with the room, and draw the lobby again. */
+  update(): void;
+};
+
 /**
  * A live game (docs/kit/live.md): a hub room is its lobby, the hub's live
  * server runs `sim`, and the page draws it. The kit does the lobby, the
@@ -37,9 +48,10 @@ export type LiveRoomGame = {
   /**
    * The game's part of the lobby: the options as the host picked them (everyone sees them), and the
    * controls to change them (the host) and my own choices. After a change, `lobby.update()` shares
-   * the new `options()` (the host) and `seat()` with the room, and the lobby is drawn again.
+   * the new `options()` (the host) and `seat()` with the room, and the lobby is drawn again. `lobby.seats` shows
+   * everyone's own choices (who is on which team); the lobby is drawn again when they change.
    */
-  describe?(options: JsonObject | null, lobby: { readonly isHost: boolean; update(): void }): HTMLElement | null;
+  describe?(options: JsonObject | null, lobby: LiveLobby): HTMLElement | null;
   /** Build what drawing this match needs (its world); report how far along. The kit shows a loading screen. */
   prepare(start: LiveStart, progress: (fraction: number, label: string) => void): Promise<void>;
   /** Joined (again, after a drop): play this match from now on. */

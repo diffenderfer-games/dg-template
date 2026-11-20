@@ -25,7 +25,7 @@ import { field, isJsonObject, jsonEqual, type Json, type JsonObject } from '../c
 import { t } from '../core/strings.ts';
 import { randomSeed } from '../rng/index.ts';
 import { closedText, errText } from '../online/errors.ts';
-import type { LiveRoomGame, LiveStart } from './types.ts';
+import type { LiveRoomGame, LiveSeat, LiveStart } from './types.ts';
 
 /** Joining again after a drop: the first wait, ms (doubling to {@link REJOIN_MAX_MS}). */
 const REJOIN_FIRST_MS = 500;
@@ -175,6 +175,21 @@ export class LiveRoomMatch {
     this.attach(room);
   }
 
+  /** Everyone seated in the room now, in seat order, with the choices each shared (`seat()`). */
+  get seats(): LiveSeat[] {
+    return (this.room?.info.seats ?? []).map((s) => ({
+      userId: s.userId,
+      name: s.name,
+      look: s.look,
+      data: isJsonObject(s.data) ? s.data : null,
+    }));
+  }
+
+  /** My place in `seats` (-1: not seated). */
+  get mySeat(): number {
+    return (this.room?.info.seats ?? []).findIndex((s) => s.userId === this.me);
+  }
+
   /** A guest says it is ready (or not). */
   ready(on: boolean): void {
     const room = this.room;
@@ -262,13 +277,8 @@ export class LiveRoomMatch {
     this.reportPresence();
     const start: LiveStart = {
       room: room.info.code,
-      seats: room.info.seats.map((s) => ({
-        userId: s.userId,
-        name: s.name,
-        look: s.look,
-        data: isJsonObject(s.data) ? s.data : null,
-      })),
-      me: room.info.seats.findIndex((s) => s.userId === this.me),
+      seats: this.seats,
+      me: this.mySeat,
       options: this.options ?? this.game.options(),
     };
     this.matchStart = start;

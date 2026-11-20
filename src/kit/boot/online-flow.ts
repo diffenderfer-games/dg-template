@@ -212,6 +212,8 @@ export class OnlineFlow {
     return (
       this.game.live.describe?.(match.options, {
         isHost: match.isHost,
+        seats: match.seats,
+        me: match.mySeat,
         update: () => {
           match.update();
           this.showLobby();

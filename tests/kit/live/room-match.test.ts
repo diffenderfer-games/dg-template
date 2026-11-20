@@ -120,6 +120,20 @@ describe('LiveRoomMatch', () => {
     expect(g.calls.at(-1)).toBe('frame');
   });
 
+  it("the lobby's seats show everyone's own choices (who is on which team), and mine", async () => {
+    const fake = createFakeHub({ user: { id: 2, username: 'bob', guest: false } });
+    const m = new LiveRoomMatch(fake, game().hooks, events().on);
+    await m.join('ABCDE');
+    const room = fake.rooms.current;
+    if (!room) throw new Error('no room');
+    room.patchSeat(1, { data: { team: 1 } });
+    expect(m.mySeat).toBe(1);
+    expect(m.seats.map((s) => [s.userId, s.data])).toEqual([
+      [1, { team: 1 }],
+      [2, null],
+    ]);
+  });
+
   it("a dropped connection joins again; the hub's end shows the places and who won", async () => {
     vi.useFakeTimers();
     try {

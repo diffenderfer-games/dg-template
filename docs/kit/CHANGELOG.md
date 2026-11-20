@@ -4,6 +4,16 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.52 (2026-11-19)
+
+- **live 1.5:** a live game's lobby sees who is seated: `describe(options, lobby)`'s `lobby` (now the `LiveLobby`
+  type) adds `seats` (everyone in seat order, each with the choices their `seat()` last shared) and `me` (my place
+  in them), so a game can show everyone's own picks (who is on which team), not only mine. `LiveRoomMatch`'s
+  `seats` and `mySeat` give the same, and the match's `LiveStart` is built from them. **boot 1.25:** the online
+  flow passes them. No game changes: a `describe` that reads only `isHost` and `update` works as before.
+  **core 1.47:** `KIT_VERSION` 1.52. **scripts 1.59:** the module versions. **docs 1.58:** this entry, live.md
+  § The page flow.
+
 ## 1.51 (2026-11-19)
 
 - **ui 1.21:** a dressed button's icon no longer slides right when a key or pad chip shows. The room the chip

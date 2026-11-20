@@ -13,7 +13,7 @@
  * `joinLive` connects directly; `checkLiveSimRuns` is for tests.
  */
 export * from './sim.ts';
-export type { LiveRoomGame, LiveSeat, LiveStart } from './types.ts';
+export type { LiveLobby, LiveRoomGame, LiveSeat, LiveStart } from './types.ts';
 export { LiveRoomMatch, type LiveRoomEvents } from './room-match.ts';
 export { joinLive, joinLiveRoom, live, LivePredictor, LiveClock } from '@diffenderfer-games/hub/live';
 export type { LiveDrawn, LiveJoinOptions, LiveMatch, LiveView } from '@diffenderfer-games/hub/live';

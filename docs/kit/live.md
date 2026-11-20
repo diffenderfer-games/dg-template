@@ -124,14 +124,14 @@ under a second (the server cuts it off) and every `step` under `maxStepMs`.
 `GameDefinition.live` (`LiveRoomGame`, src/kit/live/types.ts) is everything
 the page does; the kit runs the rest (`LiveRoomMatch`, in the online flow):
 
-| Step | The kit | The game |
-|---|---|---|
-| Title | The online button: Play now, Make a room, a code; invites and Join | |
-| Lobby | The room code, seats with faces and ready chips, chat, Invite, I'm ready! (guests press it: kit 1.35 no longer marks them ready on joining), Make host, Play (host, once everyone is ready or seated a minute) | `seat()` (my choices), `options()` (the host's), `describe(options)` |
-| Start | `room.start({ options })`: the hub places the match on its live server | |
-| Loading | A loading screen with a bar and Leave | `prepare(start, progress)`: build the world for `start.options` |
-| Play | `live.join(room, { sim })`, again after a drop | `play(match, start)`, `frame(dt)` (input), `render()` (draw `match.view()`) |
-| End | The hub's `{ places, winnerId }`: the result screen, with Rematch (a new room's lobby for everyone who joins; [online.md](online.md)) | `result(el, places, start)`; `stop()` when the player leaves |
+| Step    | The kit                                                                                                                                                                                                        | The game                                                                                                                                          |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title   | The online button: Play now, Make a room, a code; invites and Join                                                                                                                                             |                                                                                                                                                   |
+| Lobby   | The room code, seats with faces and ready chips, chat, Invite, I'm ready! (guests press it: kit 1.35 no longer marks them ready on joining), Make host, Play (host, once everyone is ready or seated a minute) | `seat()` (my choices), `options()` (the host's), `describe(options, lobby)` (`lobby.seats`: everyone's own choices, drawn again when they change) |
+| Start   | `room.start({ options })`: the hub places the match on its live server                                                                                                                                         |                                                                                                                                                   |
+| Loading | A loading screen with a bar and Leave                                                                                                                                                                          | `prepare(start, progress)`: build the world for `start.options`                                                                                   |
+| Play    | `live.join(room, { sim })`, again after a drop                                                                                                                                                                 | `play(match, start)`, `frame(dt)` (input), `render()` (draw `match.view()`)                                                                       |
+| End     | The hub's `{ places, winnerId }`: the result screen, with Rematch (a new room's lobby for everyone who joins; [online.md](online.md))                                                                          | `result(el, places, start)`; `stop()` when the player leaves                                                                                      |
 
 ```ts
 // src/game/live.ts
@@ -142,11 +142,17 @@ export const live: LiveRoomGame = {
   sim,
   options: () => ({ track: setup.track, laps: setup.laps }),
   seat: () => ({ car: setup.car }),
-  prepare: async (start, progress) => { await buildWorld(start.options, progress); },
-  play: (match, start) => { current = { match, start }; },
+  prepare: async (start, progress) => {
+    await buildWorld(start.options, progress);
+  },
+  play: (match, start) => {
+    current = { match, start };
+  },
   frame: () => current?.match.input({ steer: stick.x, throttle: pedal }),
   render: () => current && draw(current.match.view()),
-  stop: () => { current = null; },
+  stop: () => {
+    current = null;
+  },
 };
 ```
 
