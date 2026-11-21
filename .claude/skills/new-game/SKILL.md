@@ -89,7 +89,7 @@ port 4199), not chat and not AskUserQuestion. I answer on my phone; what I say i
 9. **Audience**: set the age range in package.json. If the idea names an age (e.g. a 4-year-old), design controls, text, and difficulty for it.
 10. **Cover**: a really good cover using the template's cover script and sizes. If you made more than one candidate, put them in a hitl question (one option per cover, the picture as its `content`).
 11. **Review**: run it bound to the LAN, then make one hitl review (`mode: "review"`) holding:
-    - both playtest links as `link` items: `http://192.168.50.112:<port>` (local Wi-Fi) and `http://100.100.4.74:<port>` (Tailscale IP; never the ts.net name, which Vite blocks);
+    - both playtest links as `link` items: `http://192.168.50.113:<port>` (local Wi-Fi) and `http://100.114.88.91:<port>` (Tailscale IP; never the ts.net name, which Vite blocks);
     - in-game screenshots as `image` items (menu, each mode, phone and desktop), each with a `note` and an `ask`;
     - the cover;
     - the plan doc as a `file` item.
