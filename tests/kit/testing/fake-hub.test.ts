@@ -90,7 +90,7 @@ describe('FakeHub: behaves like the hub client (fidelity)', () => {
   });
 
   it('daily: a start before define waits for define, uses the hub seed, and complete ends it once', async () => {
-    const clock = fakeClock(Date.UTC(2026, 9, 15));
+    const clock = fakeClock(new Date(2026, 9, 15, 12).getTime());
     const fake = createFakeHub({ clock, events: new EventTarget() });
     void fake.daily.start();
     const seeds: number[] = [];

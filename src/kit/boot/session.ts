@@ -200,7 +200,7 @@ export class Session<P extends JsonObject, R extends JsonObject> {
     let done: boolean;
     try {
       const status = await this.d.hub.daily.status();
-      done = status.completions[status.today] !== undefined;
+      done = status.completions[this.d.today()] !== undefined;
     } catch {
       return; // offline or no dailies: leave it as it was
     }

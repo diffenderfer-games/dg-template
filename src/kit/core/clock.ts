@@ -37,7 +37,12 @@ export const realClock: Clock = {
   },
 };
 
-/** The UTC day key (`YYYY-MM-DD`) of a time: the hub's daily calendar is UTC. */
+/**
+ * The player's local day key (`YYYY-MM-DD`) of a time: the daily day. A new
+ * daily starts at the player's own midnight, so at 9 pm it is still today's
+ * challenge, never tomorrow's (the hub accepts any day that is today somewhere).
+ */
 export function dayKey(ms: number): string {
-  return new Date(ms).toISOString().slice(0, 10);
+  const d = new Date(ms);
+  return `${String(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
