@@ -15,7 +15,7 @@ const key = scopedKey('mygame', 'tips-seen', 7); // "mygame:tips-seen::u7"
 localStore.setJson(key, { seen: true }); // false if storage is blocked; never throws
 const off = onWindow('hub:daily-complete', (d) => console.log('done', d.day));
 const loadOnce = singleFlight(() => fetch('/data.json').then((r) => r.json()));
-const today = dayKey(Date.now()); // UTC "YYYY-MM-DD"
+const today = dayKey(Date.now()); // the player's local "YYYY-MM-DD" (the daily day)
 if (wordingProblems('You kill 3 runs').length > 0) console.warn('bad copy');
 off();
 ```
@@ -43,7 +43,7 @@ To change a kit word, pass `strings` in the game definition (`defineGame` calls 
 
 | Export | What it is |
 | --- | --- |
-| `Clock`, `realClock`, `dayKey(ms)` | Time, timers, frames; UTC day key `YYYY-MM-DD` |
+| `Clock`, `realClock`, `dayKey(ms)` | Time, timers, frames; the local day key `YYYY-MM-DD` (the daily day: a new daily starts at the player's midnight) |
 | `createActivity()`, `Activity`, `PlayMode` | The shared play mode; `isolated()` is true for daily, race, online |
 | `Store`, `createStore`, `localStore`, `sessionStore`, `scopedKey` | Safe storage |
 | `onWindow(name, cb, target?)`, `emitWindow`, `HubWindowEvents` | Typed hub window events |

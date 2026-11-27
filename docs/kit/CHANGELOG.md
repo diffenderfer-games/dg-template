@@ -4,6 +4,14 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.53 (2026-11-27)
+
+- **core 1.48:** `dayKey` (the kit's today) is the player's **local** date, not the UTC date: a new daily starts
+  at the player's own midnight, so at 9 pm the title's Daily is still today's challenge, never tomorrow's (the hub
+  accepts any day that is today somewhere). **boot 1.26:** the title's "Done today" checks that day, not the hub's
+  UTC `today`. **testing 1.23:** the fake hub's daily test stands at local noon. No game changes.
+  **scripts 1.60:** the module versions. **docs 1.59:** this entry, core.md.
+
 ## 1.52 (2026-11-19)
 
 - **live 1.5:** a live game's lobby sees who is seated: `describe(options, lobby)`'s `lobby` (now the `LiveLobby`
