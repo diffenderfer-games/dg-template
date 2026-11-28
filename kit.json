@@ -1,5 +1,5 @@
 {
-  "kitVersion": "1.53",
+  "kitVersion": "1.54",
   "modules": {
     "agents": {
       "version": "1.1",
@@ -75,7 +75,7 @@
       }
     },
     "core": {
-      "version": "1.48",
+      "version": "1.49",
       "files": {
         "docs/kit/core.md": "9d7b4b8b16316c2a4affdf385357e19245319bb8b3969db9a5668899d7e6ec2c",
         "src/kit/core/activity.ts": "6ef53c6e62cf6ce52582b78af3fe237e4088e1717ef789a94ee8f30f3d3a507c",
@@ -92,7 +92,7 @@
         "src/kit/core/planned.ts": "9b85d5fd496a9bec1c28eca3aa9bdbc513913a7ba140e98997bfade2bdb0153a",
         "src/kit/core/store.ts": "e30b5673a73c64df1446ed156467f2a20f548c465de86c779e21d9cccd008e20",
         "src/kit/core/strings.ts": "c2145a4fbab45a25282bdd5005816b9abc4e55c5ec0b9000846d2dd01896b5c5",
-        "src/kit/core/version.ts": "c66f17d320b7cd917686aeecc192794fc35a7ba2f06c59e00f2cc81ce48fdde6",
+        "src/kit/core/version.ts": "a4264a2565f5a91c4e64f6bd81d60750a04cc5966b497ea01b38797f0128c2bf",
         "src/kit/core/wording.ts": "0c3cf1eb2062f307a9acd6a7aea90f8f954e72db30978ea192bf1a5ae46997b3",
         "tests/kit/core/activity.test.ts": "395c9759a8ea916d53865a6c528c207feeeaf1e51f5079d8c406f9114f81b614",
         "tests/kit/core/async.test.ts": "a445e5d51617e9cdf7e84403d1b854db96ef63905e9fe030f4a13178e68a339a",
@@ -136,10 +136,10 @@
       }
     },
     "docs": {
-      "version": "1.59",
+      "version": "1.60",
       "files": {
         "docs/getting-started.md": "85e6fd835b0c3d015b2dd93b83736b2b2bc3b408f8e01b8fe354eab23d7e75f6",
-        "docs/kit/CHANGELOG.md": "3da35edb47b182de7d2c244684179a810e596dfa181133d1675e297134cf8512",
+        "docs/kit/CHANGELOG.md": "43c8bde1690c38e8ece5ad52ad3303f1cc8e9914a4c43451dd32cb2ae39993a6",
         "docs/kit/README.md": "9bd58d2d2ad0f127bc055154238b10fad53ca825ada61fa6bfef396442810421",
         "docs/kit/card-games.md": "f29c0144ab9e7869a14dc5328b2e77cd30f74158122fe3dc3d3fa8912358e3ab",
         "docs/kit/covers.md": "e00687c1e2dbde8cbfb1c6b4fa94bc260e671a4b0d7d0fe71199bd76178eaad7",
@@ -340,7 +340,7 @@
       }
     },
     "scripts": {
-      "version": "1.60",
+      "version": "1.61",
       "files": {
         "scripts/kit/build-live.ts": "99727744429e0a938ec078fcfaa31b56fa16ee07cc9a0075ff45fdc55898dad7",
         "scripts/kit/build-rules.ts": "532e7f69691e24ec758d281f6e3597c5dfa0738a8bf9182ac17bb424e02d67e1",
@@ -358,7 +358,7 @@
         "scripts/kit/lib/json-file.ts": "dbf7615f262a4cfaed24444d157ce3a1eb43c38139abf22910b5de63fc39fabc",
         "scripts/kit/lib/kit-manifest.ts": "3dd9b442e44bf0f265bdbd3f78332ebce23cf7a058ef6cfc00bea39d1121916d",
         "scripts/kit/lib/kit-skips.ts": "64c564f5bcd174f422c955b23ba42b51c6c7ea8b0e525f371890f24486aa7b67",
-        "scripts/kit/lib/modules.ts": "311a088f95967cf198d235f3abef2faeef772f4313fb6967c52c712061d9ceca",
+        "scripts/kit/lib/modules.ts": "097e93955c83c8d2004a3236b0ebc8ce6b2715a8f381be9d7941438ff5cc4045",
         "scripts/kit/lib/paths.ts": "eff533c813a780dae8389146613b04f627ffa275d46045c98b30bad5149ab9be",
         "scripts/kit/lib/ports.ts": "33b1e358794f2e50f8119c958e0ed857d0c6dc7fe5d3708d97486cae16affdad",
         "scripts/kit/lib/procs.ts": "092866a7f4f02faf47b7b7c6280ff7152b3ba66fe3c505ec52b36089b0609b10",
@@ -455,9 +455,9 @@
       }
     },
     "ui": {
-      "version": "1.21",
+      "version": "1.22",
       "files": {
-        "docs/kit/ui.md": "c6d637f797feaf79136f1d139f414c7cb59745c5c489e0fab3a271d35cbe93c1",
+        "docs/kit/ui.md": "5bffcf77564adcda80be4debf47c9b9f9991e3cff424585b32040a6a18d70b7b",
         "src/kit/ui/back-guard.ts": "2137820505dcad6024eeb934194f94343aab63aa360225be39b85bab4d29ce8f",
         "src/kit/ui/controls.ts": "7f58cc6d91c9f240e0ebbb80b9de73f1a7f1f8634bde35ba25c12a99550e374e",
         "src/kit/ui/css.ts": "59ed3ff72fd12114b9e30aab751a9713408a9c656b1258bb5a8f0efabf0d67a1",
@@ -466,12 +466,12 @@
         "src/kit/ui/juice.ts": "d92e0c7997594373854f2802e67e9bd9736cb1706d1bc21ee8e9de88311da3d9",
         "src/kit/ui/modal.ts": "d3fbefb7f1ded5d165ebed4e4640ee6b441efac362c89cb21ff6f545eaca7465",
         "src/kit/ui/root.ts": "a3bb3ea6c10b946184d1287cd58ae6b7138654149ff5c8e927ae6c07ab5b4e13",
-        "src/kit/ui/screens.ts": "b9e8ea093187234a0bf4a1cd9b53ef0183f7aad7c67186b16c9905ed62e6c2e9",
+        "src/kit/ui/screens.ts": "9579df93d0a8fa4e96bd38ef8c3e7a19f883100494fc03bef825c0850c1ecca5",
         "src/kit/ui/share.ts": "f6f72398d3f9e978e06d53445b89b4f0a45c0edcc7f09e54b2466a1227076ca7",
         "src/kit/ui/toast.ts": "4dde07c5827090c824101c5d75b94ee74f28734b2a088eb84c2d7a4943796dc2",
         "tests/kit/ui/back-guard.test.ts": "41138f589e210e4c930754ba80b8bb54fcf5372762b6306d989dc96248d32514",
         "tests/kit/ui/share.test.ts": "d0ce30bd83a19a07c8c6bd8ed307e1d0366149f158f5e88b6f8410c8576ec958",
-        "tests/kit/ui/ui.test.ts": "0c37b44b946c70499523ae106372c3c92727df5f79fc919306967611c38143c0"
+        "tests/kit/ui/ui.test.ts": "c9563719d32efb1389f42e000bb84c206583c83daf3d2a9be3c2b58664459223"
       }
     },
     "world": {

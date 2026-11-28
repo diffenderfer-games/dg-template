@@ -9,7 +9,8 @@
  * keeps where it was scrolled to: the screen and every scrolled part inside it, even
  * one the game made after the screen mounted (a card it wraps the lobby in), found
  * again by its path of tags and classes, and set again once the game has dressed the
- * new screen (a microtask and two frames later) unless the player scrolls first. On a
+ * new screen (a microtask and two frames later) unless the player scrolls first, or the game
+ * or a pad moves that part itself after it was put back (a strip sliding to a pick). On a
  * touch screen a new one opens at its top (its autofocus control is focused without
  * scrolling to it).
  */
@@ -23,20 +24,43 @@ function sameControl(el: HTMLElement, was: HTMLElement): HTMLElement | null {
   return [...el.querySelectorAll<HTMLElement>('[data-testid]')].find((c) => c.dataset['testid'] === id) ?? null;
 }
 
+/** An element's step: its tag and classes. */
+function keyOf(x: Element): string {
+  return [x.tagName, ...[...x.classList].sort()].join('.');
+}
+
+/** An element's step with its index among like siblings (`DIV.a:2`). */
+function stepOf(e: Element): string {
+  const k = keyOf(e);
+  const i = e.parentElement ? [...e.parentElement.children].filter((c) => keyOf(c) === k).indexOf(e) : 0;
+  return `${k}:${String(i)}`;
+}
+
 /** Where an element sits under `root`: tag and classes of each step, with the index among like siblings. */
 function pathOf(el: Element, root: Element): string {
   const steps: string[] = [];
-  for (let e: Element | null = el; e !== null && e !== root; e = e.parentElement) {
-    const key = (x: Element): string => [x.tagName, ...[...x.classList].sort()].join('.');
-    const k = key(e);
-    const i = e.parentElement ? [...e.parentElement.children].filter((c) => key(c) === k).indexOf(e) : 0;
-    steps.push(`${k}:${i}`);
-  }
+  for (let e: Element | null = el; e !== null && e !== root; e = e.parentElement) steps.push(stepOf(e));
   return steps.reverse().join('>');
+}
+
+/** The element at `path` under `root` (walked down step by step: no path for every element), or null. */
+function atPath(root: Element, path: string): Element | null {
+  if (path === '') return root;
+  let at: Element = root;
+  for (const step of path.split('>')) {
+    const cut = step.lastIndexOf(':');
+    const k = step.slice(0, cut);
+    const next = [...at.children].filter((c) => keyOf(c) === k)[Number(step.slice(cut + 1))];
+    if (next === undefined) return null;
+    at = next;
+  }
+  return at;
 }
 
 /** One scrolled part of a screen: its path ('' for the screen itself) and where it was scrolled to. */
 type Scrolled = { path: string; last: string; top: number; left: number };
+/** Where the kit last put a scrolled part (where it landed). */
+type Put = { e: Element; parent: Element | null; top: number; left: number };
 
 /** Every scrolled part of `el` (the screen itself included). */
 function scrollsOf(el: HTMLElement): Scrolled[] {
@@ -50,20 +74,32 @@ function scrollsOf(el: HTMLElement): Scrolled[] {
 }
 
 /**
- * Scroll the parts of `el` back to `was`: the part at the same path, or else the one part whose own
+ * The part of `el` a scrolled part `w` is now: the one at the same path, or else the one part whose own
  * step matches (the game may wrap things differently while it dresses the screen).
  */
-function restoreScrolls(el: HTMLElement, was: readonly Scrolled[]): void {
-  const parts = [el, ...el.querySelectorAll('*')].map((e) => {
-    const path = e === el ? '' : pathOf(e, el);
-    return { e, path, last: path.slice(path.lastIndexOf('>') + 1) };
-  });
+function partOf(el: HTMLElement, w: Scrolled): Element | null {
+  const same = atPath(el, w.path);
+  if (same !== null) return same;
+  const like = [...el.querySelectorAll('*')].filter((e) => stepOf(e) === w.last);
+  return like.length === 1 ? (like[0] ?? null) : null;
+}
+
+/**
+ * Scroll the parts of `el` back to `was`. `put` remembers where each was last put: a part that has
+ * moved since was moved by the game (sliding a strip to a pick) or the player, and is left alone.
+ */
+function restoreScrolls(el: HTMLElement, was: readonly Scrolled[], put: Map<Scrolled, Put>): void {
   for (const w of was) {
-    const at = parts.find((p) => p.path === w.path) ?? parts.filter((p) => p.last === w.last);
-    const p = Array.isArray(at) ? (at.length === 1 ? at[0] : undefined) : at;
-    if (p === undefined) continue;
-    if (p.e.scrollTop !== w.top) p.e.scrollTop = w.top;
-    if (p.e.scrollLeft !== w.left) p.e.scrollLeft = w.left;
+    const p = partOf(el, w);
+    if (p === null) continue;
+    const before = put.get(w);
+    // (compared with where it landed, not where it was sent: before the layout a browser may cut it short;
+    // a part the dressing moved into a wrapper lost its scroll in the move, and gets it back)
+    const samePlace = before?.e === p && before.parent === p.parentElement;
+    if (samePlace && (p.scrollTop !== before.top || p.scrollLeft !== before.left)) continue;
+    if (p.scrollTop !== w.top) p.scrollTop = w.top;
+    if (p.scrollLeft !== w.left) p.scrollLeft = w.left;
+    put.set(w, { e: p, parent: p.parentElement, top: p.scrollTop, left: p.scrollLeft });
   }
 }
 
@@ -136,8 +172,9 @@ export class Screens {
       for (const t of PLAYER_SCROLLS) el.removeEventListener(t, stop, true);
     };
     for (const t of PLAYER_SCROLLS) el.addEventListener(t, stop, { capture: true, passive: true });
+    const put = new Map<Scrolled, Put>();
     const again = (): void => {
-      if (!done && this.el === el && el.isConnected) restoreScrolls(el, was);
+      if (!done && this.el === el && el.isConnected) restoreScrolls(el, was, put);
     };
     again();
     // The game's MutationObserver runs in a microtask and may queue its dressing in another.

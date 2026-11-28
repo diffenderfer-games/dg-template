@@ -147,6 +147,20 @@ describe('screens, modals, toasts', () => {
     mo.disconnect();
   });
 
+  it('a redraw leaves a part the game scrolls itself where the game put it (a pad press, no player event)', async () => {
+    // A strip kept across redraws (as Gulp's lobby keeps its hole strip): a pick slides it to the new card.
+    const strip = h('div.strip', {}, h('i', {}, '1'));
+    const draw = (): HTMLElement => h('div.lobby', {}, strip);
+    const s = new Screens();
+    s.show('lobby', draw);
+    strip.scrollLeft = 115;
+    s.show('lobby', draw);
+    expect(strip.scrollLeft).toBe(115); // put back at once
+    strip.scrollLeft = 287; // the game, after the kit put it back
+    await new Promise((r) => setTimeout(r, 60));
+    expect(strip.scrollLeft).toBe(287);
+  });
+
   it('a locked modal ignores back and Esc; buttons close it and run onClose once', () => {
     const onClose = vi.fn();
     const m = openModal({ title: 'Choose', locked: true, buttons: [{ label: 'OK', testid: 'ok' }], onClose });

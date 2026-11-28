@@ -4,6 +4,15 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.54 (2026-11-27)
+
+- **ui 1.22:** a screen drawn again (a live lobby on every change in the room) no longer fights the game over a
+  part the game scrolls itself: once a part is back where it was, a scroll the game makes there (a pad's LB / RB
+  sliding a strip to the new pick, which is no player event) stays. Finding the scrolled parts again walks their
+  path instead of building one for every element: a lobby with a long strip of cards redrew in 70–200 ms, now a
+  few. No game changes. **core 1.49:** `KIT_VERSION` 1.54. **scripts 1.61:** the module versions. **docs 1.60:**
+  this entry, ui.md.
+
 ## 1.53 (2026-11-27)
 
 - **core 1.48:** `dayKey` (the kit's today) is the player's **local** date, not the UTC date: a new daily starts
