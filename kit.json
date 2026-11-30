@@ -1,5 +1,5 @@
 {
-  "kitVersion": "1.54",
+  "kitVersion": "1.55",
   "modules": {
     "agents": {
       "version": "1.1",
@@ -75,7 +75,7 @@
       }
     },
     "core": {
-      "version": "1.49",
+      "version": "1.50",
       "files": {
         "docs/kit/core.md": "9d7b4b8b16316c2a4affdf385357e19245319bb8b3969db9a5668899d7e6ec2c",
         "src/kit/core/activity.ts": "6ef53c6e62cf6ce52582b78af3fe237e4088e1717ef789a94ee8f30f3d3a507c",
@@ -92,7 +92,7 @@
         "src/kit/core/planned.ts": "9b85d5fd496a9bec1c28eca3aa9bdbc513913a7ba140e98997bfade2bdb0153a",
         "src/kit/core/store.ts": "e30b5673a73c64df1446ed156467f2a20f548c465de86c779e21d9cccd008e20",
         "src/kit/core/strings.ts": "c2145a4fbab45a25282bdd5005816b9abc4e55c5ec0b9000846d2dd01896b5c5",
-        "src/kit/core/version.ts": "a4264a2565f5a91c4e64f6bd81d60750a04cc5966b497ea01b38797f0128c2bf",
+        "src/kit/core/version.ts": "6511500854e5d05c62a8aeebce887b70fc225d32abe8f240f01f0160d40e319d",
         "src/kit/core/wording.ts": "0c3cf1eb2062f307a9acd6a7aea90f8f954e72db30978ea192bf1a5ae46997b3",
         "tests/kit/core/activity.test.ts": "395c9759a8ea916d53865a6c528c207feeeaf1e51f5079d8c406f9114f81b614",
         "tests/kit/core/async.test.ts": "a445e5d51617e9cdf7e84403d1b854db96ef63905e9fe030f4a13178e68a339a",
@@ -136,10 +136,10 @@
       }
     },
     "docs": {
-      "version": "1.60",
+      "version": "1.61",
       "files": {
         "docs/getting-started.md": "85e6fd835b0c3d015b2dd93b83736b2b2bc3b408f8e01b8fe354eab23d7e75f6",
-        "docs/kit/CHANGELOG.md": "43c8bde1690c38e8ece5ad52ad3303f1cc8e9914a4c43451dd32cb2ae39993a6",
+        "docs/kit/CHANGELOG.md": "6c7890b2643d7a7f1a9573551ff02bcfbf29d7097bcc3bc3662e40bf0611c1b1",
         "docs/kit/README.md": "9bd58d2d2ad0f127bc055154238b10fad53ca825ada61fa6bfef396442810421",
         "docs/kit/card-games.md": "f29c0144ab9e7869a14dc5328b2e77cd30f74158122fe3dc3d3fa8912358e3ab",
         "docs/kit/covers.md": "e00687c1e2dbde8cbfb1c6b4fa94bc260e671a4b0d7d0fe71199bd76178eaad7",
@@ -172,7 +172,7 @@
       }
     },
     "hub-events": {
-      "version": "1.23",
+      "version": "1.24",
       "files": {
         "tests/hub-events/_support/harness.ts": "88c82f78774d685bfa05a9a15bf7ca643a0653ca115d3b5b1c28294663fb5565",
         "tests/hub-events/_support/planned.ts": "f1d15c90427d79921e0deb1bdb001aa65d3e01d61aa2c4b39972551778865c1e",
@@ -181,7 +181,7 @@
         "tests/hub-events/daily.test.ts": "215f46f272f8c0628543eb981393adb604d53d390578522ecb754facaea13474",
         "tests/hub-events/input.test.ts": "db4b857210dc47f28b018f0755e68a8082800b73301656e6be0c1b684b833288",
         "tests/hub-events/lobby.test.ts": "785ae8e835689f14a589057b36258b857bfc04729cc3bb30d2e1ab204d91f5db",
-        "tests/hub-events/local.test.ts": "50e4a7809b87ca11b4375d9f55f2d8bf0d72cb5b5fb029f6bc9c2c1537df26c6",
+        "tests/hub-events/local.test.ts": "2bf9bf39e4c913e4f266c24775b4cd856c23c4ef871f3bc4cbf6e37ba250a8a7",
         "tests/hub-events/online.test.ts": "c03db6e75463211e021276b39c8d494742286eec246613bdcdbe1f4ac89439f2",
         "tests/hub-events/overlay.test.ts": "3ea8246ec1fcd59009485ff2e06f674bcf53f57146a551ecca7d4ad71c07fc0b",
         "tests/hub-events/planned.test.ts": "1a28c93721a0b77147fb66cfc40aa1324a690a4baea42f02b8fba38c9c1675d1",
@@ -340,7 +340,7 @@
       }
     },
     "scripts": {
-      "version": "1.61",
+      "version": "1.62",
       "files": {
         "scripts/kit/build-live.ts": "99727744429e0a938ec078fcfaa31b56fa16ee07cc9a0075ff45fdc55898dad7",
         "scripts/kit/build-rules.ts": "532e7f69691e24ec758d281f6e3597c5dfa0738a8bf9182ac17bb424e02d67e1",
@@ -358,7 +358,7 @@
         "scripts/kit/lib/json-file.ts": "dbf7615f262a4cfaed24444d157ce3a1eb43c38139abf22910b5de63fc39fabc",
         "scripts/kit/lib/kit-manifest.ts": "3dd9b442e44bf0f265bdbd3f78332ebce23cf7a058ef6cfc00bea39d1121916d",
         "scripts/kit/lib/kit-skips.ts": "64c564f5bcd174f422c955b23ba42b51c6c7ea8b0e525f371890f24486aa7b67",
-        "scripts/kit/lib/modules.ts": "097e93955c83c8d2004a3236b0ebc8ce6b2715a8f381be9d7941438ff5cc4045",
+        "scripts/kit/lib/modules.ts": "4b53ab0ee68d20c0adc8fb4aafd8c8a191c33b13b70a72f913d25422f05b952c",
         "scripts/kit/lib/paths.ts": "eff533c813a780dae8389146613b04f627ffa275d46045c98b30bad5149ab9be",
         "scripts/kit/lib/ports.ts": "33b1e358794f2e50f8119c958e0ed857d0c6dc7fe5d3708d97486cae16affdad",
         "scripts/kit/lib/procs.ts": "092866a7f4f02faf47b7b7c6280ff7152b3ba66fe3c505ec52b36089b0609b10",

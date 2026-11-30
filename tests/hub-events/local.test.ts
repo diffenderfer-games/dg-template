@@ -70,20 +70,22 @@ describe('local play (hub.input.seats)', () => {
 
   it('the title with keepSeats holds the players for the join sheet again (newLocal({ keep }))', async () => {
     const g = await bootLocal();
-    await playLocal(g, 3);
+    // (as many as the game seats, up to 3: a two-player game keeps its two)
+    const n = Math.min(3, PROBE.local?.max ?? 4);
+    await playLocal(g, n);
     g.handle.session.toTitle({ keepSeats: true });
     await g.settle();
     expect(g.hook.screen()).toBe('title');
     expect(g.hook.mode()).toBeNull();
     expect(g.seats.closed).toBe(false);
-    expect(g.seats.count).toBe(3);
+    expect(g.seats.count).toBe(n);
     const again = g.handle.session.newLocal({ keep: true });
     await g.settle();
-    expect(g.ui.querySelectorAll('[data-testid^="join-slot-"][data-state="joined"]')).toHaveLength(3);
+    expect(g.ui.querySelectorAll('[data-testid^="join-slot-"][data-state="joined"]')).toHaveLength(n);
     g.press('join-start');
     expect(await again).toBe(true);
     expect(g.hook.mode()).toBe('local');
-    expect(g.seats.count).toBe(3);
+    expect(g.seats.count).toBe(n);
   });
 
   it('the sheet can sit in an element of the game', async () => {

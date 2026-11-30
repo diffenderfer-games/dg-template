@@ -4,6 +4,12 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.55 (2026-11-30)
+
+- **hub-events 1.24:** the "keepSeats" local-play test seats as many players as the game takes (up to 3), so a
+  two-player game (chess, checkers, vidar) passes it; it seated 3 and failed. No game changes. **core 1.50:**
+  `KIT_VERSION` 1.55. **scripts 1.62:** the module versions. **docs 1.61:** this entry.
+
 ## 1.54 (2026-11-27)
 
 - **ui 1.22:** a screen drawn again (a live lobby on every change in the room) no longer fights the game over a
