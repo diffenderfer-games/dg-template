@@ -10,7 +10,8 @@
  * one the game made after the screen mounted (a card it wraps the lobby in), found
  * again by its path of tags and classes, and set again once the game has dressed the
  * new screen (a microtask and two frames later) unless the player scrolls first, or the game
- * or a pad moves that part itself after it was put back (a strip sliding to a pick). On a
+ * or a pad moves that part itself after it was put back (a strip sliding to a pick; a part
+ * whose contents the dressing rebuilt lost its scroll in the move, and gets it back). On a
  * touch screen a new one opens at its top (its autofocus control is focused without
  * scrolling to it).
  */
@@ -86,9 +87,16 @@ function partOf(el: HTMLElement, w: Scrolled): Element | null {
 
 /**
  * Scroll the parts of `el` back to `was`. `put` remembers where each was last put: a part that has
- * moved since was moved by the game (sliding a strip to a pick) or the player, and is left alone.
+ * moved since was moved by the game (sliding a strip to a pick) or the player, and is left alone, unless
+ * its contents were rebuilt since (`rebuilt`: the dressing moved its children into a card, which drops
+ * the scroll to the top; that is no one's scroll, and it gets it back).
  */
-function restoreScrolls(el: HTMLElement, was: readonly Scrolled[], put: Map<Scrolled, Put>): void {
+function restoreScrolls(
+  el: HTMLElement,
+  was: readonly Scrolled[],
+  put: Map<Scrolled, Put>,
+  rebuilt: (p: Element) => boolean,
+): void {
   for (const w of was) {
     const p = partOf(el, w);
     if (p === null) continue;
@@ -96,7 +104,8 @@ function restoreScrolls(el: HTMLElement, was: readonly Scrolled[], put: Map<Scro
     // (compared with where it landed, not where it was sent: before the layout a browser may cut it short;
     // a part the dressing moved into a wrapper lost its scroll in the move, and gets it back)
     const samePlace = before?.e === p && before.parent === p.parentElement;
-    if (samePlace && (p.scrollTop !== before.top || p.scrollLeft !== before.left)) continue;
+    const moved = samePlace && (p.scrollTop !== before.top || p.scrollLeft !== before.left);
+    if (moved && !rebuilt(p)) continue;
     if (p.scrollTop !== w.top) p.scrollTop = w.top;
     if (p.scrollLeft !== w.left) p.scrollLeft = w.left;
     put.set(w, { e: p, parent: p.parentElement, top: p.scrollTop, left: p.scrollLeft });
@@ -167,14 +176,24 @@ export class Screens {
    */
   private keepScrolls(el: HTMLElement, was: readonly Scrolled[]): void {
     let done = false;
+    // What the game rebuilds while the kit keeps the scrolls (its dressing moving parts into a card).
+    let changed: Node[] = [];
+    const note = (rs: readonly MutationRecord[]): void => void changed.push(...rs.map((r) => r.target));
+    const watch = typeof MutationObserver === 'function' ? new MutationObserver(note) : null;
+    watch?.observe(el, { childList: true, subtree: true });
     const stop = (): void => {
       done = true;
+      watch?.disconnect();
       for (const t of PLAYER_SCROLLS) el.removeEventListener(t, stop, true);
     };
     for (const t of PLAYER_SCROLLS) el.addEventListener(t, stop, { capture: true, passive: true });
     const put = new Map<Scrolled, Put>();
     const again = (): void => {
-      if (!done && this.el === el && el.isConnected) restoreScrolls(el, was, put);
+      if (done || this.el !== el || !el.isConnected) return;
+      note(watch?.takeRecords() ?? []);
+      const since = changed;
+      changed = [];
+      restoreScrolls(el, was, put, (p) => since.some((t) => t === p || p.contains(t)));
     };
     again();
     // The game's MutationObserver runs in a microtask and may queue its dressing in another.

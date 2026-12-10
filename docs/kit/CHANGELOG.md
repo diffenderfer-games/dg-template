@@ -4,6 +4,15 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.56 (2026-12-10)
+
+- **ui 1.23:** a live lobby drawn again on a phone (someone taps Ready, the host changes an option) no longer jumps
+  to the top. A game that dresses the lobby by moving its children into a card (Gulp's board) dropped the screen's
+  scroll to 0 in the move, and 1.54's "the game moved it itself" check then left it there. A part whose contents
+  were rebuilt since the kit put it back now gets its scroll back; a strip the game slides still stays where the
+  game put it. No game changes. **core 1.51:** `KIT_VERSION` 1.56. **scripts 1.63:** the module versions.
+  **docs 1.62:** this entry, ui.md.
+
 ## 1.55 (2026-11-30)
 
 - **hub-events 1.24:** the "keepSeats" local-play test seats as many players as the game takes (up to 3), so a

@@ -147,6 +147,35 @@ describe('screens, modals, toasts', () => {
     mo.disconnect();
   });
 
+  it('a redraw keeps the scroll of a screen the dressing wraps in a card, which drops it to the top', async () => {
+    // Gulp's lobby on a phone: the screen itself scrolls, and moving its children into a card cuts its scroll to 0
+    // (a browser does; jsdom doesn't, so the dressing does it here). No one scrolled: it goes back.
+    const wrap = (): void => {
+      for (const l of ui().root.querySelectorAll<HTMLElement>('.lobby:not(:has(> .card))')) {
+        const card = h('div.card');
+        card.append(...l.children);
+        l.append(card);
+        l.scrollTop = 0;
+      }
+    };
+    const mo = new MutationObserver(() => queueMicrotask(wrap));
+    mo.observe(ui().root, { childList: true, subtree: true });
+    const draw = (): HTMLElement => h('div.lobby', {}, h('p.status', {}, 'S'));
+    const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 60));
+    const screen = (): HTMLElement | null => ui().root.querySelector<HTMLElement>('.kit-screen');
+    const s = new Screens();
+    s.show('lobby', draw);
+    await settle();
+    const first = screen();
+    if (first) first.scrollTop = 435;
+    s.show('lobby', draw);
+    await settle();
+    expect(screen()).not.toBe(first);
+    expect(screen()?.querySelector(':scope > .card')).not.toBeNull();
+    expect(screen()?.scrollTop).toBe(435);
+    mo.disconnect();
+  });
+
   it('a redraw leaves a part the game scrolls itself where the game put it (a pad press, no player event)', async () => {
     // A strip kept across redraws (as Gulp's lobby keeps its hole strip): a pick slides it to the new card.
     const strip = h('div.strip', {}, h('i', {}, '1'));
