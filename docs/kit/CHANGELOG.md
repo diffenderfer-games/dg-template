@@ -4,6 +4,13 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.57 (2026-12-24)
+
+- **config 1.4:** unit tests and their hooks get 30 s each instead of vitest's 5 s. A busy self-hosted runner
+  timed out healthy jsdom suites (input, daily, resume, planned) and held back a deploy; the slow project keeps
+  its 10 minutes. No game changes. **core 1.52:** `KIT_VERSION` 1.57. **scripts 1.64:** the module versions.
+  **docs 1.63:** this entry.
+
 ## 1.56 (2026-12-10)
 
 - **ui 1.23:** a live lobby drawn again on a phone (someone taps Ready, the host changes an option) no longer jumps

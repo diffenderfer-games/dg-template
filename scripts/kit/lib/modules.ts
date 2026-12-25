@@ -23,7 +23,7 @@ function srcModule(name: string, version = '1.0'): KitModuleDef {
 
 /** Every module. */
 export const KIT_MODULES: Record<string, KitModuleDef> = {
-  core: srcModule('core', '1.51'),
+  core: srcModule('core', '1.52'),
   testing: srcModule('testing', '1.23'),
   rng: srcModule('rng'),
   'daily-puzzle': srcModule('daily-puzzle', '1.1'),
@@ -53,11 +53,11 @@ export const KIT_MODULES: Record<string, KitModuleDef> = {
   local: srcModule('local', '1.3'),
   'hub-events': { version: '1.24', paths: ['tests/hub-events'] },
   'hub-suites': { version: '1.16', paths: ['tests/hub/_kit.ts', 'tests/hub/kit'] },
-  scripts: { version: '1.63', paths: ['scripts/kit', 'tests/scripts'] },
+  scripts: { version: '1.64', paths: ['scripts/kit', 'tests/scripts'] },
   ci: { version: '1.0', paths: ['.github/workflows/deploy.yml'] },
   agents: { version: '1.1', paths: ['.claude/agents'] },
   config: {
-    version: '1.3',
+    version: '1.4',
     paths: [
       'eslint.config.ts',
       'vitest.config.ts',
@@ -68,7 +68,7 @@ export const KIT_MODULES: Record<string, KitModuleDef> = {
     ],
   },
   docs: {
-    version: '1.62',
+    version: '1.63',
     paths: [
       'docs/kit/look.md',
       'docs/kit/look',

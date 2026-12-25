@@ -13,8 +13,13 @@ const SLOW = '**/*.slow.test.ts';
 const SKIPPED = skippedFiles(readKitSkips(import.meta.dirname).skips);
 const SETUP = ['scripts/kit/vitest-skips.ts'];
 
+// A test gets 30 s (vitest's 5 s default timed out healthy jsdom suites on a busy self-hosted runner).
+const TIMEOUT = 30_000;
+
 export default defineConfig({
   test: {
+    testTimeout: TIMEOUT,
+    hookTimeout: TIMEOUT,
     projects: [
       {
         extends: true,
