@@ -54,6 +54,8 @@ export type OnlineFlowHost = {
   /** The result screen (its element, for a live game's places). */
   showResult(won: boolean): HTMLElement | null;
   toTitle(): void;
+  /** A match started: a play (the session counts it). */
+  countPlay(): void;
   /** The lobby or the loading screen shows: Back leaves the room instead of the page (the session's back guard). */
   guard(): void;
   readonly screen: string;
@@ -84,6 +86,8 @@ export class OnlineFlow {
   private rematch: { panel: RematchPanel; off: () => void } | null = null;
   /** The code of the rematch room this page moved into (its lobby says so). */
   private rematchCode: string | null = null;
+  /** The room whose match was counted as a play (a reconnect into the same match isn't another). */
+  private countedRoom: string | null = null;
 
   constructor(hub: HubLike, game: RoomGame, clock: Clock, screens: Screens, host: OnlineFlowHost, store?: Store) {
     this.clock = clock;
@@ -98,6 +102,9 @@ export class OnlineFlow {
     };
     const playing = (): void => {
       this.enter();
+      const code = this.match.room?.info.code ?? null;
+      if (code === null || code !== this.countedRoom) host.countPlay();
+      this.countedRoom = code;
       this.loading = null;
       const hud = host.showPlay();
       if ('live' in game) game.live.hud?.(hud);

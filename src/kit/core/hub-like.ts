@@ -212,4 +212,6 @@ export type HubLike = {
   incrStat: Hub['incrStat'];
   maxStat: Hub['maxStat'];
   onStatus: Hub['onStatus'];
+  /** One more play of this game (the hub's menu records the page's first; the session each game after it). */
+  recordPlay: Hub['recordPlay'];
 };

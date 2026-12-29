@@ -164,6 +164,20 @@ describe('rooms (multiplayer.md §8)', () => {
     expect(g.hook.screen()).toBe('play');
   });
 
+  it('a match is a play: after a normal game, the match records one; a second start in the same room does not', async () => {
+    const g = await boot();
+    await g.start();
+    expect(g.fake.log.count('recordPlay')).toBe(0);
+    g.hook.toTitle?.();
+    await g.settle();
+    const room = await hostAndStart(g);
+    expect(g.hook.screen()).toBe('play');
+    expect(g.fake.log.count('recordPlay')).toBe(1);
+    room.receive(2, envelope('view', toyView(), 9));
+    await g.frames(2);
+    expect(g.fake.log.count('recordPlay')).toBe(1);
+  });
+
   it('a reload mid-match: back in the room already playing, the first view shows play (never stuck loading)', async () => {
     const g = await boot();
     g.fake.rooms.open = [fakeRoomInfo({ code: 'MID', phase: 'playing', hostId: 2, seats: [fakeSeat(2)] })];

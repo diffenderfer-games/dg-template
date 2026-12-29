@@ -15,6 +15,15 @@ const dataOf = (save: unknown): Json => {
 };
 
 describe('accounts, reset and offline (hub.md "Saves and stats", "Offline and replay")', () => {
+  it('every game on the page is a play: the menu counted the first, each one after records another', async () => {
+    const g = await bootGame();
+    await g.start();
+    expect(g.fake.log.count('recordPlay')).toBe(0);
+    await g.start();
+    await g.start();
+    expect(g.fake.log.count('recordPlay')).toBe(2);
+  });
+
   it('row 11: hub:auth cancels the pending push and never carries one account into another', async () => {
     const g = await bootGame();
     await playTo(g, 7); // onResult updates the profile, push scheduled (1 s debounce)

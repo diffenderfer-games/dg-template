@@ -15,7 +15,9 @@
  * - a finished game records boards and stats by mode and calls `onResult` for normal games;
  * - a challenge for another game (kit/challenges) is played once, from the hub's seed: its end is
  *   reported to the hub, and the way out is back to the game it was for (Quit asks "Give up?" first);
- * - a local game (kit/local) records nothing; its seats are released whenever another mode starts.
+ * - a local game (kit/local) records nothing; its seats are released whenever another mode starts;
+ * - every game counts as a play: the hub's menu records the page's first when it opens, and each
+ *   game started after it (Play again, the same local players again, a daily, an online match) records another.
  */
 import type { RaceStart } from '@diffenderfer-games/hub';
 import type { Activity, PlayMode } from '../core/activity.ts';
@@ -116,6 +118,8 @@ export class Session<P extends JsonObject, R extends JsonObject> {
   private pauseHeld = false;
   /** The pause screen's resume (the `pause` input's keys and buttons) was held last frame. */
   private resumeHeld = true;
+  /** Games started on this page, in any mode (the hub counted the first when the page opened). */
+  private games = 0;
 
   constructor(d: SessionDeps<P, R>) {
     this.d = d;
@@ -354,7 +358,8 @@ export class Session<P extends JsonObject, R extends JsonObject> {
 
   // ---- starting ---------------------------------------------------------------
 
-  private begin(mode: PlayMode, run: R): void {
+  private begin(mode: PlayMode, run: R, isNewGame = true): void {
+    if (isNewGame) this.countPlay();
     if (mode !== 'local') this.parts?.local.close();
     this.run = run;
     this.mode = mode;
@@ -364,6 +369,15 @@ export class Session<P extends JsonObject, R extends JsonObject> {
     this.parts?.pause.resume();
     this.parts?.audio.startMusic();
     this.showPlay();
+  }
+
+  /**
+   * A game started (any mode, an online match too): a play on the hub. The menu records one when the
+   * page opens, so the page's first game is already counted and each one after it records another.
+   */
+  countPlay(): void {
+    this.games += 1;
+    if (this.games > 1) this.d.hub.recordPlay().catch(() => undefined);
   }
 
   private build(mode: PlayMode, seed: number, extra: Partial<NewRunOpts> = {}): R {
@@ -383,7 +397,7 @@ export class Session<P extends JsonObject, R extends JsonObject> {
           toast(t('lateSaveBody'), {
             actions: [
               { label: t('keepThisGame'), onClick: () => resume.save(this.run ?? saved), testid: 'late-keep' },
-              { label: t('continueSaved'), onClick: () => this.begin('normal', saved), testid: 'late-continue' },
+              { label: t('continueSaved'), onClick: () => this.begin('normal', saved, false), testid: 'late-continue' },
             ],
           }),
       );

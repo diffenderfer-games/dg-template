@@ -168,6 +168,7 @@ export function defineGame<P extends JsonObject, R extends JsonObject>(
             showPlay: () => session.showPlay(),
             showResult: (won) => session.showResult(won, false),
             toTitle: () => session.toTitle(),
+            countPlay: () => session.countPlay(),
             guard: () => session.guardOnline(),
             get screen() {
               return session.screen;

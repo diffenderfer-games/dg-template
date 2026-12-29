@@ -4,6 +4,16 @@ KIT doc. One entry per kit version; per module inside. A **major** version
 means a hook's signature changed: the entry says how to move a game over.
 `npm run kit:sync` prints the entries newer than a game's `kit.json`.
 
+## 1.58 (2026-12-29)
+
+- **boot 1.27:** every game counts as a play, in every mode. The hub's menu records a play only when the page
+  opens, so Play again, Restart, another round with the same local players, a daily after a normal game or a
+  rematch added nothing to the catalog's plays. The session now records one for each game started after the
+  page's first (the open already counted that one), and `OnlineFlow` one for each match (once per room: a
+  reconnect isn't another). No game changes. **core 1.53:** `HubLike.recordPlay`; `KIT_VERSION` 1.58.
+  **testing 1.24:** `FakeHub.recordPlay` (logged). **hub-events 1.25:** plays counted for normal, local and
+  online games. **scripts 1.65:** the module versions. **docs 1.64:** boot.md, this entry.
+
 ## 1.57 (2026-12-24)
 
 - **config 1.4:** unit tests and their hooks get 30 s each instead of vitest's 5 s. A busy self-hosted runner

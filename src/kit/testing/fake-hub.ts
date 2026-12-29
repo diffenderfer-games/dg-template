@@ -174,6 +174,11 @@ export class FakeHub implements HubLike {
     return () => this.statusListeners.delete(listener);
   }
 
+  recordPlay(): Promise<void> {
+    this.log.record('recordPlay');
+    return Promise.resolve();
+  }
+
   // ---- drivers ---------------------------------------------------------------
 
   /** Every call so far, in order. */

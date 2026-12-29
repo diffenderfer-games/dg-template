@@ -23,8 +23,8 @@ function srcModule(name: string, version = '1.0'): KitModuleDef {
 
 /** Every module. */
 export const KIT_MODULES: Record<string, KitModuleDef> = {
-  core: srcModule('core', '1.52'),
-  testing: srcModule('testing', '1.23'),
+  core: srcModule('core', '1.53'),
+  testing: srcModule('testing', '1.24'),
   rng: srcModule('rng'),
   'daily-puzzle': srcModule('daily-puzzle', '1.1'),
   save: srcModule('save', '1.1'),
@@ -34,7 +34,7 @@ export const KIT_MODULES: Record<string, KitModuleDef> = {
   pause: srcModule('pause', '1.3'),
   scores: srcModule('scores', '1.1'),
   'test-hook': srcModule('test-hook', '1.3'),
-  boot: srcModule('boot', '1.26'),
+  boot: srcModule('boot', '1.27'),
   input: srcModule('input', '1.8'),
   layout: srcModule('layout', '1.3'),
   loop: srcModule('loop', '1.1'),
@@ -51,9 +51,9 @@ export const KIT_MODULES: Record<string, KitModuleDef> = {
   avatar: srcModule('avatar', '1.6'),
   world: srcModule('world', '1.7'),
   local: srcModule('local', '1.3'),
-  'hub-events': { version: '1.24', paths: ['tests/hub-events'] },
+  'hub-events': { version: '1.25', paths: ['tests/hub-events'] },
   'hub-suites': { version: '1.16', paths: ['tests/hub/_kit.ts', 'tests/hub/kit'] },
-  scripts: { version: '1.64', paths: ['scripts/kit', 'tests/scripts'] },
+  scripts: { version: '1.65', paths: ['scripts/kit', 'tests/scripts'] },
   ci: { version: '1.0', paths: ['.github/workflows/deploy.yml'] },
   agents: { version: '1.1', paths: ['.claude/agents'] },
   config: {
@@ -68,7 +68,7 @@ export const KIT_MODULES: Record<string, KitModuleDef> = {
     ],
   },
   docs: {
-    version: '1.63',
+    version: '1.64',
     paths: [
       'docs/kit/look.md',
       'docs/kit/look',

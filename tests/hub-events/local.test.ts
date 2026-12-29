@@ -61,6 +61,8 @@ describe('local play (hub.input.seats)', () => {
     await g.settle();
     expect(g.hook.mode()).toBe('local');
     expect(g.calls.count('newRun')).toBe(2);
+    // Each game is a play: the page's open counted the first, Play again records the second.
+    expect(g.fake.log.count('recordPlay')).toBe(1);
     expect(g.seats.closed).toBe(false);
     g.hook.toTitle?.();
     await g.settle();

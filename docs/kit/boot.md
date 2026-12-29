@@ -78,6 +78,7 @@ Every hook gets a `GameContext` (built once in `context.ts`):
 - Every way out of a daily other than a win calls `daily.leave()`. Leaving a race or a room leaves it with the hub.
 - A race is never paused. The pause button asks "Leave race?". Input waits for the go (`race.locked()`), status is reported each step, `finish` or `lose` is sent once.
 - `finish(outcome)` records boards and stats by mode (`recordResult`), calls `onResult` for normal games, completes a won daily (score defaults to the first board), then shows the result screen. "Play again" shows for normal and daily only.
+- Every game counts as a play on the hub (the catalog's plays, the game's, a kid's list). The hub's menu records one when the page opens; the session records another for each game started after the page's first, in every mode: Play again, Restart, the same local players again, a daily or challenge after a normal game, and each online match (once per room, so a reconnect isn't another). A game with its own start flow still calls the session (`newGame`, `newLocal`, `restart`) and is counted.
 - Online mode skips `step` and `render` of the game; `OnlineFlow` runs the match (see [online.md](online.md)).
 
 ## Screens
